@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оптовый склад</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Оптовый склад</h1>
+            <p>Курсовая работа Павлюхина Владислава</p>
+        </div>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab active" data-page="dashboard">Обзор</button>
+        <button class="tab" data-page="products">Товары</button>
+        <button class="tab" data-page="movement">Приход / расход</button>
+        <button class="tab" data-page="history">История</button>
+    </nav>
+
+    <main>
+        <section id="dashboard" class="page active">
+            <h2>Обзор склада</h2>
+            <div class="cards">
+                <article class="card"><span>Наименований</span><strong id="product-count">0</strong></article>
+                <article class="card"><span>Единиц товара</span><strong id="total-quantity">0</strong></article>
+                <article class="card"><span>Стоимость запасов</span><strong id="total-value">0 ₽</strong></article>
+                <article class="card warning"><span>Заканчиваются</span><strong id="low-stock">0</strong></article>
+            </div>
+            <div class="panel">
+                <h3>Что можно делать</h3>
+                <p>Добавляйте товары, оформляйте поступление и отгрузку, а затем смотрите историю всех операций.</p>
+                <button class="primary go-products">Добавить первый товар</button>
+            </div>
+        </section>
+
+        <section id="products" class="page">
+            <div class="section-title">
+                <div><h2>Товары</h2><p>Текущие остатки на складе</p></div>
+                <button class="primary" id="show-product-form">+ Добавить товар</button>
+            </div>
+
+            <form id="product-form" class="panel form hidden">
+                <h3>Новый товар</h3>
+                <div class="form-grid">
+                    <label>Название<input name="name" required placeholder="Например, Сахар"></label>
+                    <label>Артикул<input name="article" required placeholder="САХ-001"></label>
+                    <label>Категория<input name="category" required placeholder="Продукты"></label>
+                    <label>Количество<input name="quantity" type="number" min="0" value="0" required></label>
+                    <label>Цена за единицу, ₽<input name="price" type="number" min="0" step="0.01" value="0" required></label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary">Сохранить</button>
+                    <button type="button" class="secondary" id="cancel-product">Отмена</button>
+                </div>
+            </form>
+
+            <div class="panel table-wrap">
+                <table>
+                    <thead><tr><th>Название</th><th>Артикул</th><th>Категория</th><th>Остаток</th><th>Цена</th><th></th></tr></thead>
+                    <tbody id="products-body"></tbody>
+                </table>
+                <p id="products-empty" class="empty">Товаров пока нет</p>
+            </div>
+        </section>
+
+        <section id="movement" class="page">
+            <h2>Приход и расход</h2>
+            <form id="movement-form" class="panel form narrow">
+                <label>Товар<select name="product_id" id="movement-product" required></select></label>
+                <label>Операция
+                    <select name="operation" required>
+                        <option value="Приход">Приход на склад</option>
+                        <option value="Расход">Расход со склада</option>
+                    </select>
+                </label>
+                <label>Количество<input name="quantity" type="number" min="1" value="1" required></label>
+                <label>Комментарий<input name="comment" placeholder="Например, поставка №15"></label>
+                <button type="submit" class="primary">Провести операцию</button>
+            </form>
+        </section>
+
+        <section id="history" class="page">
+            <h2>История операций</h2>
+            <div class="panel table-wrap">
+                <table>
+                    <thead><tr><th>Дата</th><th>Товар</th><th>Операция</th><th>Количество</th><th>Комментарий</th></tr></thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+                <p id="history-empty" class="empty">Операций пока нет</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+</body>
+</html>
